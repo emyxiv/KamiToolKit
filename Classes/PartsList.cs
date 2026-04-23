@@ -43,6 +43,7 @@ public unsafe class PartsList : IDisposable {
         isDisposed = true;
     }
 
+    public bool TextureResolveTheme { get; set; } = true;
     private uint PartCount {
         get => InternalPartsList->PartCount;
         set => InternalPartsList->PartCount = value;
@@ -67,7 +68,7 @@ public unsafe class PartsList : IDisposable {
         newPart.UldAsset = NativeMemoryHelper.UiAlloc<AtkUldAsset>();
         newPart.UldAsset->Id = item.Id;
         newPart.UldAsset->AtkTexture.Ctor();
-        newPart.LoadTexture(item.TexturePath);
+        newPart.LoadTexture(item.TexturePath, TextureResolveTheme);
 
         return &InternalPartsList->Parts[PartCount++];
     }

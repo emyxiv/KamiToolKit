@@ -53,6 +53,12 @@ public unsafe class ImageNode : NodeBase<AtkImageNode> {
         }
     }
 
+    public bool TextureResolveTheme {
+        get => PartsList.TextureResolveTheme;
+        set => PartsList.TextureResolveTheme = value;
+    }
+
+
     public AtkUldPart* AddPart(Part part)
         => PartsList.Add(part);
     

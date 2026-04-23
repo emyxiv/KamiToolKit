@@ -45,8 +45,10 @@ public unsafe class SimpleNineGridNode : NineGridNode {
         }
     }
 
+    public bool TextureResolveTheme { get; set; } = true;
+
     public string TexturePath {
         get => PartsList[0]->LoadedPath;
-        set => PartsList[0]->LoadTexture(value);
+        set => PartsList[0]->LoadTexture(value, TextureResolveTheme);
     }
 }
